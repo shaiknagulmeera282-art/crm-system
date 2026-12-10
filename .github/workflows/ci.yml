@@ -16,6 +16,10 @@ jobs:
     name: Run CRM Tests
     runs-on: ubuntu-latest
 
+    env:
+      DATABASE_URL: postgresql+psycopg://crm_user:ci_test_password@localhost:5432/crm_db
+      SECRET_KEY: ci-test-secret-key-only-not-for-production-123456789
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
